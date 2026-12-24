@@ -1,0 +1,417 @@
+/* Shared component styles. One responsive system: identical cards/colors at
+ * every size, only the grid layout reflows (mobile 4e <-> desktop turn-6). */
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- Eligibility badge (the primary use of color) ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-badge);
+  padding: 5px 12px;
+  font-size: 13.5px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  position: relative;
+  top: 4px;
+}
+.badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.badge--yes {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.badge--yes .dot {
+  background: var(--green);
+}
+.badge--no {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.badge--no .dot {
+  background: var(--red);
+}
+
+/* ---- Info / disclaimer banner ---- */
+.banner {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  background: var(--bg-banner);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+}
+.banner .i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.banner span.txt {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+/* ---- PDF link ---- */
+.pdf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+}
+.pdf a {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--orange-ink);
+  text-decoration: underline;
+  cursor: pointer;
+  /* Mobile browsers hold the tap highlight for ~250ms after the tap and paint
+     it in the compositor, above the page — so it showed as a blue box over the
+     PDF once the viewer opened, at the position this link occupied. It cannot
+     be cleared after the fact (the colour is fixed when the tap begins), so it
+     is suppressed here. Only this link: the viewer opening is immediate and
+     unmistakable feedback on its own, and every other control keeps its
+     highlight. */
+  -webkit-tap-highlight-color: transparent;
+}
+.pdf .new {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--new-green);
+  letter-spacing: 0.03em;
+  background: var(--new-green-bg);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* ---- KPI card (2x2 mobile / 3x2 desktop, wireframe 4e / 6a) ---- */
+.kpi {
+  padding: var(--pad-card);
+  text-align: center;
+}
+/* Type scales with viewport height so six cards plus the hero fit a short phone
+ * without scrolling. Clamped: the floor is the smallest size that stays
+ * readable, the ceiling is the original design value. Desktop sets its own
+ * fixed sizes in dashboard.css. */
+.kpi__label {
+  font-size: clamp(10px, 1.5vh, 11.5px);
+  font-weight: 500;
+  color: var(--text-faint);
+  margin-bottom: clamp(3px, 0.7vh, 6px);
+}
+.kpi__value {
+  font-size: clamp(20px, 3.4vh, 26px);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1;
+}
+.kpi__unit {
+  font-size: clamp(11px, 1.7vh, 13px);
+  font-weight: 600;
+  color: var(--text-faint);
+  margin-left: 3px;
+}
+
+/* ---- Accrued hero card ---- */
+/* Padding lives here rather than as an inline style so it can scale with the
+ * viewport — an inline style cannot be overridden by a media query. */
+.accrued {
+  padding: clamp(11px, 2.2vh, 18px);
+}
+.accrued__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: clamp(4px, 1vh, 8px);
+}
+.accrued__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.accrued__label {
+  font-size: clamp(12px, 1.8vh, 14px);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+/* The largest number on the page, so the biggest single consumer of vertical
+ * space — scaled hardest of anything here. */
+.accrued__amount {
+  font-size: clamp(32px, 5.6vh, 44px);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.accrued__amount .frac {
+  font-size: clamp(16px, 2.7vh, 21px);
+  font-weight: 600;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+.accrued__footnote {
+  font-size: clamp(11.5px, 1.7vh, 13.5px);
+  color: var(--text-faint);
+  margin-top: clamp(3px, 0.6vh, 5px);
+}
+.accrued__divider {
+  height: 1px;
+  background: var(--divider);
+  margin: clamp(8px, 1.9vh, 15px) 0 clamp(7px, 1.6vh, 13px);
+}
+.accrued__eligrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.accrued__eliglabel {
+  font-size: clamp(12.5px, 1.8vh, 14px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-body);
+}
+/* Only rendered when the employee is NOT eligible, so this card is taller in
+ * exactly the case the layout has least room to spare. */
+.accrued__criteria {
+  font-size: clamp(10.5px, 1.6vh, 12px);
+  color: var(--text-faint);
+  margin-top: clamp(5px, 1vh, 8px);
+}
+
+/* ---- Structure viewer modal (view-only, no download affordances) ---- */
+.sv__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 29, 41, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Tighter on a phone, where the vertical inset is height the PDF could use.
+     The panel subtracts twice this value from its own height, so both read from
+     one variable and cannot drift apart. */
+  --sv-inset: clamp(8px, 2vh, 16px);
+  padding: var(--sv-inset);
+  /* position:fixed + inset:0 covers the WHOLE display, so under
+     viewport-fit=cover this overlay reaches every rounded corner and the notch.
+     Each edge takes the larger of the design inset and the device's, so the
+     panel never tucks under the curve. No device insets -> --sv-inset, exactly
+     as before. */
+  padding-top: max(var(--sv-inset), env(safe-area-inset-top));
+  padding-bottom: max(var(--sv-inset), env(safe-area-inset-bottom));
+  padding-left: max(var(--sv-inset), env(safe-area-inset-left));
+  padding-right: max(var(--sv-inset), env(safe-area-inset-right));
+  z-index: 100;
+}
+.sv__panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 60px -18px rgba(26, 29, 41, 0.5);
+  width: min(760px, 100%);
+  /* Explicit height so the flex-child iframe has a resolved height to fill.
+     An <iframe> has no intrinsic content height (unlike the old stacked <img>
+     pages), so without this the body collapses to the header height.
+
+     dvh, not vh: on mobile vh is the height with the browser chrome HIDDEN, so
+     a 100vh panel is taller than the visible viewport and its top and bottom
+     are clipped off-screen while the address bar is showing. vh first as the
+     fallback.
+
+     Subtracts the overlay's ACTUAL top and bottom padding, which under
+     viewport-fit=cover is the larger of --sv-inset and the device's safe-area
+     inset (see .sv__overlay). Using 2 * --sv-inset here instead would make the
+     panel taller than the space the overlay leaves it, clipping the PDF on a
+     notched display. Resolves to the same value where there are no insets. */
+  --sv-pad-top: max(var(--sv-inset), env(safe-area-inset-top));
+  --sv-pad-bottom: max(var(--sv-inset), env(safe-area-inset-bottom));
+  height: calc(100vh - var(--sv-pad-top) - var(--sv-pad-bottom));
+  height: calc(100dvh - var(--sv-pad-top) - var(--sv-pad-bottom));
+  max-height: calc(100vh - var(--sv-pad-top) - var(--sv-pad-bottom));
+  max-height: calc(100dvh - var(--sv-pad-top) - var(--sv-pad-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sv__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hair);
+  flex: none; /* never shrink; the PDF body absorbs the height instead */
+}
+.sv__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-heading);
+  white-space: nowrap; /* "Incentive Structure" wrapped to two lines on narrow phones */
+}
+.sv__hint {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-left: auto;
+  /* Advisory text, not essential — dropped on narrow screens so the title and
+     close button keep the bar to a single line. */
+  display: none;
+}
+@media (min-width: 480px) {
+  .sv__hint {
+    display: block;
+  }
+}
+.sv__close {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  border: none;
+  background: var(--bg-track);
+  color: var(--text-body);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex: none;
+  /* Holds the button at the right edge whether or not the hint is shown — the
+     hint's own margin-left:auto does that job only when it is visible. */
+  margin-left: auto;
+}
+.sv__body {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-page);
+}
+/* Scrollable container for the PDF.js-rendered canvas pages. Scrolls
+   consistently on all devices (it's plain DOM, not a native PDF plugin).
+   -webkit-overflow-scrolling gives momentum scrolling on iOS. */
+.sv__scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain; /* don't chain scroll to the page behind */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+/* Browsers make a scrollable region focusable so it can be scrolled by keyboard,
+   and draw a focus ring on it. Suppressed for pointer input only:
+   :focus-visible still shows the ring when focus arrives via the keyboard, so
+   keyboard users keep the affordance that tells them what will scroll. */
+.sv__scroll:focus:not(:focus-visible) {
+  outline: none;
+}
+/* Selection disabled on the container as well as the canvas pages, so a drag
+   inside the viewer cannot start a selection. Consistent with the view-only
+   intent of .sv__page. */
+.sv__scroll {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Each rendered PDF page (a <canvas> appended by PDF.js). */
+.sv__page {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  /* View-only deterrents (cosmetic; native ESS app does real enforcement). */
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sv__status {
+  padding: 48px 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+/* ---- Header ---- */
+.hdr {
+  background: var(--bg-card);
+  padding: 16px 18px 14px;
+  /* The header is the topmost element, so with viewport-fit=cover it sits under
+     the status bar / notch. max() keeps the original 16px wherever there is no
+     inset (desktop, Android, older iPhones) and only grows to clear one.
+     Horizontal insets are handled by --dash-inset on the header's inner grid. */
+  padding-top: max(16px, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--border-hair);
+}
+.hdr__title {
+  /* Scales down on narrow phones so "My Incentive Dashboard" stays on one
+     line: at a fixed 15px it wraps on a 375px screen, where the avatar leaves
+     it too little room. */
+  font-size: clamp(13px, 4vw, 15px);
+  font-weight: 600;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.hdr__cycle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-banner);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9a4a12;
+  white-space: nowrap;
+}
+.hdr__cycle .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.hdr__avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-banner);
+  color: var(--orange-ink);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hdr__name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.hdr__meta {
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+/* Nudged right to sit under the title rather than flush with the card edge.
+   Targets the updated-date only (.hdr__meta is shared with the ecode, which is
+   right-aligned and must not move), and only below the desktop breakpoint —
+   on desktop the header is a flex row where this would add a stray gap. */
+@media (max-width: 1023px) {
+  .dash__header-updated {
+    margin-left: 25px;
+  }
+}

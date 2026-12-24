@@ -1,0 +1,37 @@
+# acmebank-kpi-frontend — LOCAL DEV/TEST compose.
+#
+# Builds the SPA and serves it via nginx on http://localhost:5173. For the
+# same-origin local setup, nginx proxies /api to the backend container — so the
+# backend must be running and reachable on a SHARED docker network (see below).
+#
+# VITE_API_BASE_URL is a BUILD arg (baked into the bundle). Leave it empty for
+# the local same-origin/proxy setup. For a cross-origin prod build, set it and
+# rebuild.
+#
+# Usage (local, same-origin via nginx proxy):
+#   1. Create the shared network once:   docker network create acmebank-kpi-net
+#   2. Start the backend first (its compose must also join acmebank-kpi-net).
+#   3. docker compose up --build
+#   4. App on http://localhost:5173
+
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        # Empty -> app uses relative "/api" (nginx proxies to backend).
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_HOME_URL: ${VITE_HOME_URL:-/}
+    image: acmebank-kpi-frontend:local
+    ports:
+      - "5173:80"
+    networks:
+      - acmebank-kpi-net
+    restart: unless-stopped
+
+networks:
+  # Shared, externally-created network so the separately-managed frontend and
+  # backend composes can talk (nginx -> http://backend:8000). Create it once:
+  #   docker network create acmebank-kpi-net
+  acmebank-kpi-net:
+    external: true

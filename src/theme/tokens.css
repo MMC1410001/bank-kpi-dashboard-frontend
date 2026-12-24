@@ -1,0 +1,66 @@
+/*
+ * Design tokens extracted from the approved wireframe (4e mobile / turn-6 desktop).
+ * Minimal palette per CLAUDE.md: color is reserved for the eligibility badge
+ * (green/red); orange is used only for the cycle chip, PDF link and avatar.
+ */
+:root {
+  /* surfaces */
+  --bg-page: #e2e2e2;          /* 4e / turn-6 grey page background */
+  --bg-card: #ffffff;
+  --bg-banner: #fef1e6;        /* info/disclaimer banner */
+  --bg-track: #eef0f2;         /* progress bar track */
+
+  /* text */
+  --text-strong: #111827;
+  --text-heading: #1a1d29;
+  --text-body: #374151;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+
+  /* accents (the ONLY colors) */
+  --orange: #f48022;
+  --orange-ink: #c2410c;       /* PDF link, avatar text */
+  --orange-banner-ink: #9a5a35;
+  --green: #0f7a4d;
+  --green-bg: #eafaf1;
+  --red: #c4462f;
+  --red-bg: #fdecea;
+  --new-green: #0f7a4d;
+  --new-green-bg: #eafaf1;
+
+  /* structure */
+  --border-hair: #edeef1;
+  --divider: #f0f1f3;
+  --radius-card: 16px;
+  --radius-badge: 20px;
+  --shadow-card: 0 1px 2px rgba(26, 29, 41, 0.05), 0 0 0 1px #edeef1;
+
+  /* spacing — scales with viewport HEIGHT so the dashboard fits a short phone
+     without scrolling and does not look sparse on a tall one. Clamped at both
+     ends: the floor keeps it legible at 667px (iPhone SE), the ceiling stops it
+     ballooning on a tall device. Desktop overrides these with fixed values. */
+  --gap: clamp(7px, 1.4vh, 12px);
+  --pad-card: clamp(9px, 1.7vh, 14px);
+  --body-pad-y: clamp(9px, 1.7vh, 16px);
+
+  /* type */
+  --font: "Public Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: var(--bg-page);
+  color: var(--text-strong);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

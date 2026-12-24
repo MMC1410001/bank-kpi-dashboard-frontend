@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      viewport-fit=cover lets the page paint into the display's rounded
+      corners / notch area, which is what makes env(safe-area-inset-*)
+      resolve to real values instead of 0. The layout then holds its
+      content clear of the curve via --dash-inset (see dashboard.css).
+      Without cover, those env() values are always 0 and the insets are
+      silently ignored.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My Incentive Dashboard</title>
+    <!--
+      Fonts are SELF-HOSTED (see src/main.tsx) — do not reintroduce a
+      Google Fonts <link> here. An external font request leaks the employee's
+      IP and the full referring URL to a third party on every page view, and
+      breaks on networks without outbound internet access.
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

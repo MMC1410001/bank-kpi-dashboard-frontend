@@ -1,0 +1,18 @@
+# Keep the build context small and free of artifacts/secrets.
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Secrets & local-only
+.env
+.env.local
+*.local
+CLAUDE.md
+
+# Not needed in the image
+README.md
+docker-compose.yml
+.dockerignore
+.git/
+.gitignore

@@ -1,0 +1,301 @@
+/*
+ * Responsive layout. ONE component set; only the grid reflows.
+ *  - Mobile (<=640px): wireframe 4e — everything stacked, KPIs 2x2.
+ *  - Desktop (>=1024px): wireframe turn-6 — accrued hero full-width,
+ *    KPIs in a 3x2 grid, header spread horizontally.
+ * Components, colors and alignment rules are identical across sizes.
+ */
+
+.dash {
+  /* dvh, not vh: on mobile browsers vh is the height WITH the address bar
+     hidden, so a 100vh page sits taller than the visible viewport and leaves a
+     strip below the fold until the bar collapses. dvh tracks the actual visible
+     height. vh first as the fallback for browsers without dvh. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fluid, full-width content column. The dashboard fills the viewport edge to
+ * edge at every size; only the horizontal inset (--dash-inset) grows a little
+ * on wider screens for breathing room. The header's inner content aligns to
+ * the same inset so the whole dashboard shares one left/right edge.
+ * --dash-inset is overridden per breakpoint below (mobile-first default here). */
+:root {
+  /* max(), never addition: env(safe-area-inset-*) is 0 on desktop, Android and
+     older iPhones, so this resolves to exactly 16px there and those layouts are
+     unchanged. On a display with rounded corners it grows to hold the cards
+     clear of the curve — the bottom KPI row sits right where the corner bites.
+     Both sides take the larger of the two insets so the content column stays
+     centred rather than shifting between portrait and landscape.
+     Needs viewport-fit=cover in index.html, or every env() here is 0. */
+  --dash-inset: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.dash__body {
+  width: 100%;
+  margin: 0;
+  padding: var(--body-pad-y) var(--dash-inset);
+  /* viewport-fit=cover extends the page under the home indicator too, so the
+     bottom row of cards needs the same treatment as the sides — without this,
+     enabling cover would trade a corner clip for a bottom-edge one. */
+  padding-bottom: max(var(--body-pad-y), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  /* Absorb the leftover height so the page background runs to the bottom of the
+     screen. The CARDS keep their natural size — only this container grows, so
+     short content leaves seamless background rather than a card-shaped void.
+     Deliberately not stretching the cards on mobile: the 2x3 grid would divide
+     the slack across three rows and leave each one mostly empty, and the layout
+     has to survive a taller hero card (the criteria line appears when an
+     employee is ineligible). Desktop's 3x2 grid has far less slack, so it does
+     stretch — see the media query below. */
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- header (mobile-first, wireframe 4e: 2-col grid, 6 children -> 3 rows) --
+ *   row 1:  ← + title      | avatar
+ *   row 2:  cycle chip      | name
+ *   row 3:  updated-as-of   | [code]
+ */
+.dash__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  row-gap: 8px;
+  align-items: center;
+}
+.dash__header-title {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+.dash__header-avatar {
+  grid-column: 2;
+  justify-self: end;
+}
+.dash__header-cycle {
+  grid-column: 1;
+  justify-self: start;
+}
+.dash__header-name {
+  grid-column: 2;
+  justify-self: end;
+}
+.dash__header-updated {
+  grid-column: 1;
+  justify-self: start;
+}
+.dash__header-code {
+  grid-column: 2;
+  justify-self: end;
+}
+
+/* ---- hero row: accrued card ---- */
+.dash__hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+/* ---- KPI grid: 2x3 on mobile ----
+ * Takes the leftover height and splits it equally across the three rows
+ * (grid-auto-rows:1fr), so the cards grow to reach the bottom of the screen
+ * instead of leaving empty background under them. min-height:0 lets the grid
+ * shrink below its content height on a short phone rather than overflowing. */
+.dash__kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: 1fr;
+}
+/* Centre label+value now that the card height is driven by the grid, not the
+ * content. */
+.dash__kpis .kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ============ DESKTOP (turn-6) ============ */
+@media (min-width: 1024px) {
+  /* wider comfortable side inset on desktop; still fully fluid (no max-width),
+   * so the layout fills the viewport edge to edge at any resolution. */
+  :root {
+    --dash-inset: 40px;
+    /* Back to fixed spacing. The viewport-height scaling above exists to fit a
+     * phone without scrolling; on desktop it would shrink the layout in a short
+     * browser window for no reason. */
+    --gap: 12px;
+    --pad-card: 14px;
+    --body-pad-y: 32px;
+  }
+  /* Same reasoning for type: pin the accrued card back to its design sizes.
+   * The horizontal padding is 5px wider than the vertical, which insets every
+   * child by 5px — the labels and amount move right, and the eligibility badge
+   * (held to the right edge by space-between) moves left by the same amount. */
+  .accrued {
+    padding: 18px 53px;
+  }
+  .accrued__label {
+    font-size: 14px;
+  }
+  .accrued__amount {
+    font-size: 44px;
+  }
+  .accrued__amount .frac {
+    font-size: 21px;
+  }
+  .accrued__footnote {
+    font-size: 13.5px;
+  }
+  .accrued__divider {
+    margin: 15px 0 13px;
+  }
+  .accrued__eliglabel {
+    font-size: 14px;
+  }
+  .accrued__criteria {
+    font-size: 12px;
+  }
+  /* Eligibility badge: larger overall on desktop, and nudged down to sit level
+   * with "Eligible for Incentive". `top` is set outright rather than added to
+   * the 4px in components.css, which is tuned for the mobile layout — the two
+   * would otherwise compound. Padding and dot scale with the type so the pill
+   * keeps its proportions. */
+  .accrued__eligrow .badge {
+    font-size: 16px;
+    padding: 7px 16px;
+    gap: 8px;
+    top: 14px;
+  }
+  .accrued__eligrow .badge .dot {
+    width: 9px;
+    height: 9px;
+  }
+  .dash__body {
+    padding: 32px var(--dash-inset) 40px;
+    gap: 20px;
+    /* flex:1 / min-height:0 are set in the base rule, for every size. */
+  }
+
+  /* header spreads out on one line (turn-6): title left; cycle chip, updated
+   * and name/code pushed to the right. Avatar hidden on desktop (turn-6 shows
+   * name+code only). Grid placement is reset to flex order.
+   * The white bar (.hdr background) is already full-bleed; its content uses the
+   * same --dash-inset as the body so header and body share one left/right edge. */
+  .dash__header {
+    display: flex;
+    align-items: center;
+    /* Column gap 20px between the header's items; row gap small because the
+     * only wrapped row is the employee code, which should sit tight under the
+     * name rather than 20px below it. */
+    column-gap: 20px;
+    row-gap: 0px;
+    padding-block: 20px;
+    padding-inline: var(--dash-inset);
+  }
+  .dash__header-title {
+    order: 0;
+  }
+  /* Header type is sized for a phone in components.css; desktop has far more
+   * room, so every piece is stepped up here. The base rules are left alone so
+   * mobile is unaffected. */
+  .hdr__title {
+    font-size: 32px;
+    font-weight: 700;
+  }
+  /* Padding and dot scale with the larger text, or the chip looks cramped
+   * around it — they are sized for 12px in components.css. */
+  .hdr__cycle {
+    font-size: 14px;
+    padding: 7px 14px;
+    border-radius: 10px;
+  }
+  .hdr__cycle .dot {
+    width: 8px;
+    height: 8px;
+  }
+  .hdr__name {
+    font-size: 14.5px;
+  }
+  /* Covers both "Updated ..." and the employee code, which share .hdr__meta. */
+  .hdr__meta {
+    font-size: 14px;
+  }
+  .dash__header-cycle {
+    order: 1;
+    margin-left: auto;
+  }
+  .dash__header-updated {
+    order: 2;
+  }
+  /* name + code stack as a right-aligned block (turn-6). A zero-basis wrap
+   * forces code onto its own line directly under name. */
+  .dash__header {
+    flex-wrap: wrap;
+  }
+  .dash__header-name {
+    order: 3;
+    text-align: right;
+    flex: 0 0 auto;
+    margin-left: 4px;
+  }
+  .dash__header-code {
+    order: 4;
+    text-align: right;
+    /* Zero-basis wrap forces the code onto its own line directly under the
+     * name; the header's row-gap (4px) sets the distance between them. */
+    flex: 0 0 100%;
+  }
+  .dash__header-avatar {
+    display: none;
+  }
+
+  /* six KPIs in a 3x2 grid (wireframe 6a). flex:1, min-height:0 and
+   * grid-auto-rows:1fr are inherited from the base rule; only the column count
+   * and gap change here. */
+  .dash__kpis {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  /* larger KPI text on desktop (mobile keeps the compact sizes) */
+  .dash__kpis .kpi__label {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  /* match the Incentive Accrued hero number (.accrued__amount) exactly */
+  .dash__kpis .kpi__value {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .dash__kpis .kpi__unit {
+    font-size: 18px;
+  }
+}
+
+/* ---- shared full-width utility rows (banner, pdf) stay full width ---- */
+.dash__row {
+  width: 100%;
+}
+
+/* ---- status states ---- */
+.dash__status {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.dash__status--error {
+  color: var(--red);
+}
